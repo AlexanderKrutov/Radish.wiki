@@ -4,10 +4,10 @@ When you call `Content` getter of `Documentor` instance, Radish scans calling as
 
 Only one attibute is mandatory and others are optional.
 
-- [RadishAttribute](#RadishAttribute)
-- [MethodAttribute](#MethodAttribute)
-- [MethodTitleAttribute](#MethodTitleAttribute)
-- [MethodDescriptionAttribute](#MethodDescriptionAttribute)
+- [RadishAttribute](#radishattribute)
+- [MethodAttribute](#methodattribute)
+- [MethodTitleAttribute](#methodtitleattribute)
+- [MethodDescriptionAttribute](#methoddescriptionattribute)
 
 ### RadishAttribute
 All Radish attributes are derived from abstract `RadishAttribute`. If you plan to add new attribute to be recognized by documentor, inherit it from `RadishAttribute`.
