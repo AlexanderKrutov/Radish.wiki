@@ -79,3 +79,25 @@ Specify multiple query parameters for the one method, with order:
 [RequestParameter("personId", "Integer", "Id of the Person", 1)]
 [RequestParameter("petIndex", "Integer", "Zero-based index of the Person's pet", 2)]
 ```
+### RequestBodyDescription
+Use this attribute to describe request body of the REST API method:
+
+```csharp
+// POST: "/api/pets"
+[RequestBodyDescription("Json-serialized Pet object to be added")]
+```
+
+### RequestBodyExample
+Use this attribute to give an example of data to be passed as request body for the REST API method:
+
+```csharp
+// POST: "/api/pets"
+[RequestBodyExample(@"{""AnimalType"":""Cat"",""Name"":""Lisa""}")]
+```
+The above code will be transformed in the documentation to:
+```json
+{
+    "AnimalType": "Cat",
+    "Name": "Lisa"
+}
+```
