@@ -8,6 +8,9 @@ Only one attibute is mandatory and others are optional.
 - [MethodAttribute](#methodattribute)
 - [MethodTitleAttribute](#methodtitleattribute)
 - [MethodDescriptionAttribute](#methoddescriptionattribute)
+- [RequestParameterAttribute](#requestparameterattribute)
+- [RequestBodyDescriptionAttribute](#requestbodydescriptionattribute)
+- [RequestBodyExampleAttribute](#requestbodyexampleattribute)
 
 ### RadishAttribute
 All Radish attributes are derived from abstract `RadishAttribute`. If you plan to add new attribute to be recognized by documentor, inherit it from `RadishAttribute`.
@@ -79,7 +82,7 @@ Specify multiple query parameters for the one method, with order:
 [RequestParameter("personId", "Integer", "Id of the Person", 1)]
 [RequestParameter("petIndex", "Integer", "Zero-based index of the Person's pet", 2)]
 ```
-### RequestBodyDescription
+### RequestBodyDescriptionAttribute
 Use this attribute to describe request body of the REST API method:
 
 ```csharp
@@ -87,17 +90,27 @@ Use this attribute to describe request body of the REST API method:
 [RequestBodyDescription("Json-serialized Pet object to be added")]
 ```
 
-### RequestBodyExample
+### RequestBodyExampleAttribute
 Use this attribute to give an example of data to be passed as request body for the REST API method:
 
 ```csharp
 // POST: "/api/pets"
 [RequestBodyExample(@"{""AnimalType"":""Cat"",""Name"":""Lisa""}")]
 ```
-The above code will be transformed in the documentation to:
+The example above will be formatted in the documentation like:
 ```json
 {
     "AnimalType": "Cat",
     "Name": "Lisa"
 }
 ```
+Radish supports JSON, XML and raw string data formats as parameters of `RequestBodyExampleAttribute` constructor. 
+Data format is needed for proper formatting and code highlighting of the data in the output documentation.
+Optionally you can specify explicitly format of the data like this:
+
+```csharp
+// POST: "/api/pets"
+[RequestBodyExample(@"{""AnimalType"":""Cat"",""Name"":""Lisa""}", DataFormat.Json)]
+```
+
+If no data format was specified, Radish will try to detect it automatically: `<`&nbsp;and&nbsp;`>` in the body will be recognized as XML, `{`&nbsp;and&nbsp;`}` as JSON. In other cases data format assumed to be a raw string without formatting.
