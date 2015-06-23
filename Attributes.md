@@ -8,13 +8,14 @@ Only one attibute is mandatory and others are optional.
 All Radish attributes are derived from abstract `RadishAttribute`. If you plan to add new attribute to be recognized by documentor, inherit it from `RadishAttribute`.
 
 ### MethodAttribute
-This is single mandatory attribute required by Radish. If this attrubute is specified, method will be included in the documentation.
+This is single mandatory attribute required by Radish. If this attribute is specified, method will be included in the documentation.
 Defines REST API method type (GET, POST, PUT and etc.) and method route (URL path).
+Also you can specify optional identifier of the method within the documentation. This identifier can be used for many purposes, in particular, as html anchor tag. If no identifier is specified, Radish will generate new id from random GUID.
 ```csharp
-// specify method type and route: 
+// Specify method type and route. Id is not specified, random GUID will be used.
 [Method("GET", "/api/pets/")]
 
-// specify method type, route and unique method id:
+// Specify method type, route and unique method id.
 [Method("GET", "/api/pets/", "get-all-pets")]
 ```
 
