@@ -20,3 +20,8 @@ Also you can specify optional identifier of the method within the documentation.
 ```
 
 ### MethodTitleAttribute
+This attribute is used for defining title of the REST API method in the documentation. 
+```csharp
+[MethodTitle("Get pet")]
+
+```
