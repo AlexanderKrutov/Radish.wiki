@@ -2,7 +2,7 @@ Radish uses attributes to generate documentation for REST API methods.
 
 When you call `Content` getter of `Documentor` instance, Radish scans calling assembly (or any other assemblies specified in parameters of `Documentor`'s constructor) and detects attribute-marked methods to be included in the documentation.
 
-Only one attibute is mandatory and others are optional.
+Only one attibute (`MethodAttribute`) is mandatory and others are optional.
 
 - [RadishAttribute](#radishattribute)
 - [MethodAttribute](#methodattribute)
