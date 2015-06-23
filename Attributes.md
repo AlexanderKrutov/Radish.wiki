@@ -17,7 +17,9 @@ All Radish attributes are derived from abstract `RadishAttribute`. If you plan t
 
 ### MethodAttribute
 This is single mandatory attribute required by Radish. If this attribute is specified, method will be included in the documentation. 
+
 Defines REST API method type (GET, POST, PUT and etc.) and method route (URL path).
+
 Also you can specify optional identifier of the method within the documentation. This identifier can be used for many purposes, in particular, as html anchor tag. If no identifier is specified, Radish will generate new id from random GUID.
 
 Specify method type and route. Id is not specified, random GUID will be used:
@@ -54,31 +56,31 @@ If more than one parameters were defined, they will be grouped in a table and or
 
 Minimal usage:
 ```csharp
-// Route: "/api/pets/{id}"
+// GET: "/api/pets/{id}"
 [RequestParameter("id", "Integer", "Id of the Pet")]
 ```
 
 Query parameter is optional:
 ```csharp
-// Route: "/api/pets/{id}"
+// GET: "/api/pets/{id}"
 [RequestParameter("id", "Integer", "Id of the Pet", false)]
 ```
 
 Specify order of the query parameter in the documentation output:
 ```csharp
-// Route: "/api/pets/{id}"
+// GET: "/api/pets/{id}"
 [RequestParameter("id", "Integer", "Id of the Pet", 2)]
 ```
 
 Specify optionalily and order:
 ```csharp
-// Route: "/api/pets/{id}"
+// GET: "/api/pets/{id}"
 [RequestParameter("id", "Integer", "Id of the Pet", false, 2)]
 ```
 
 Specify multiple query parameters for the one method, with order:
 ```csharp
-// Route "/api/persons/{personId}/pets/{petIndex}"
+// GET: "/api/persons/{personId}/pets/{petIndex}"
 [RequestParameter("personId", "Integer", "Id of the Person", 1)]
 [RequestParameter("petIndex", "Integer", "Zero-based index of the Person's pet", 2)]
 ```
