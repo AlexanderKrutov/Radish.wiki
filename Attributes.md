@@ -14,6 +14,7 @@ Only one attibute (`MethodAttribute`) is mandatory and others are optional.
 - [ResponseBodyDescriptionAttribute](#responsebodydescriptionattribute)
 - [ResponseBodyExampleAttribute](#responsebodyexampleattribute)
 - [ResponseCodeAttribute](#responsecodeattribute)
+- [OrderAttribute](#orderattribute)
 
 ### RadishAttribute
 All Radish attributes are derived from abstract `RadishAttribute`. If you want to add new attribute that should be recognized by documentor, inherit it from `RadishAttribute`.
@@ -157,4 +158,28 @@ Use this attribute to describe HTTP status codes to be returned by the REST API 
 // GET: "/api/pets/{id}"
 [ResponseCode(200, "OK. On successful result.")]
 [ResponseCode(404, "Not Found. When pet with specified id was not found.")]
+```
+
+### OrderAttribute
+This attribute can be used for two purposes: grouping methods together and sorting.
+
+REST API methods can be grouped logically in the documentation into the one section. For example, in [this demo](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Simple.html) there are 2 logical groups of REST methods: Persons and Pets.
+
+Also you can optionally specify an order of the REST API method in the documentation output. Methods will be ordered ascending, and methods with smaller order values will be placed first.  
+
+If both order and group are specified, ordering will be performed inside the group. About defining groups and theirs orders, [read here](#).
+
+Put the method into the group with key `pets`:
+```csharp
+[Order("pets")]
+```
+
+Do not specify a group, but set an order:
+```csharp
+[Order(1)]
+```
+
+Specify a group and order inside the group:
+```csharp
+[Order("pets", 1)]
 ```
