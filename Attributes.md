@@ -11,12 +11,15 @@ Only one attibute (`MethodAttribute`) is mandatory and others are optional.
 - [RequestParameterAttribute](#requestparameterattribute)
 - [RequestBodyDescriptionAttribute](#requestbodydescriptionattribute)
 - [RequestBodyExampleAttribute](#requestbodyexampleattribute)
+- [ResponseBodyDescriptionAttribute](#responsebodydescriptionattribute)
+- [ResponseBodyExampleAttribute](#responsebodyexampleattribute)
+- [ResponseCodeAttribute](#responsecodeattribute)
 
 ### RadishAttribute
-All Radish attributes are derived from abstract `RadishAttribute`. If you plan to add new attribute to be recognized by documentor, inherit it from `RadishAttribute`.
+All Radish attributes are derived from abstract `RadishAttribute`. If you want to add new attribute that should be recognized by documentor, inherit it from `RadishAttribute`.
 
 ### MethodAttribute
-This is single mandatory attribute required by Radish. If this attribute is specified, method will be included in the documentation. 
+This is a single mandatory attribute required by Radish. If this attribute is specified, method will be included in the documentation. 
 
 Defines REST API method type (GET, POST, PUT and etc.) and method route (URL path).
 
@@ -52,7 +55,7 @@ Also you can specify:
 - order of the query parameter in the documentation output. 
 
 More than one instance of this attribute can be specified for the REST API method handler.
-If more than one parameters were defined, they will be grouped in a table and ordered according to `order` value passed to the attribute constructor.
+If many parameters were defined, they will be grouped into a table and ordered according to `order` value passed to the attribute constructor.
 
 Minimal usage:
 ```csharp
@@ -108,11 +111,50 @@ The example above will be formatted in the documentation like:
 ```
 Radish supports JSON, XML and raw string data formats as parameters of `RequestBodyExampleAttribute` constructor. 
 Data format is needed for proper formatting and code highlighting of the data in the output documentation.
-Optionally you can specify explicitly format of the data like this:
+Optionally, you can explicitly specify format of the data like this:
 
 ```csharp
 // POST: "/api/pets"
 [RequestBodyExample(@"{""AnimalType"":""Cat"",""Name"":""Lisa""}", DataFormat.Json)]
 ```
 
-If no data format was specified, Radish will try to detect it automatically: `<`&nbsp;and&nbsp;`>` in the body will be recognized as XML, `{`&nbsp;and&nbsp;`}` as JSON. In other cases data format assumed to be a raw string without formatting.
+If no data format was specified, Radish will try to detect it automatically: `<`&nbsp;and&nbsp;`>` in the body will be recognized as XML data, `{`&nbsp;and&nbsp;`}` as JSON data. In other cases data format assumed to be a raw string without formatting.
+
+### ResponseBodyDescriptionAttribute
+Use this attribute to describe response body of the REST API method:
+
+```csharp
+// GET: "/api/pets/{id}"
+[ResponseBodyDescription("Json-serialized Pet object matching the specified id.")]
+```
+
+### ResponseBodyExampleAttribute
+Use this attribute to give an example of data to be returned by the REST API method:
+
+```csharp
+// GET: "/api/pets/{id}"
+[ResponseBodyExample(@"{""Id"":17,""AnimalType"":""Cat"",""Name"":""Lisa""}")]
+```
+The example above will be formatted in the documentation like:
+```json
+{
+    "Id": 17,
+    "AnimalType": "Cat",
+    "Name": "Lisa"
+}
+```
+As well as for [`RequestBodyExampleAttribute`](#requestbodyexampleattribute), three data formats are supported: JSON, XML and raw string. To specify data format explicitly, write:
+
+```csharp
+// GET: "/api/pets/{id}"
+[ResponseBodyExample(@"{""AnimalType"":""Cat"",""Name"":""Lisa""}", DataFormat.Json)]
+```
+
+### ResponseCodeAttribute
+Use this attribute to describe HTTP status codes to be returned by the REST API method. One or more attributes of this type are allowed:
+
+```csharp
+// GET: "/api/pets/{id}"
+[ResponseCode(200, "OK. On successful result.")]
+[ResponseCode(404, "Not Found. When pet with specified id was not found.")]
+```
