@@ -3,7 +3,7 @@ Radish contains 2 predefined template sets for generating documentation pages:
 - [[SimpleTemplateSet]] ([output example](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Simple.html))
 - [[BootstrapTemplateSet]] ([output example](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Bootstrap.html))
 
-To specify desired template set just change value of appropriate property of `Documentor` instance:
+To specify desired template set just change value of `TemplateSet` property of `Documentor` instance:
 
 ```csharp
 // Create Documentor instance
