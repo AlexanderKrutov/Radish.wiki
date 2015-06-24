@@ -1,14 +1,17 @@
-To create documentation page, Radish uses own simple but extensible template engine, based on three concepts:
+Radish contains 2 predefined template sets for generating documentation pages:
 
-*Template*, *Tag* and *Replacement Rule*. 
+- [[SimpleTemplateSet]] ([output example](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Simple.html))
+- [[BootstrapTemplateSet]] ([output example](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Bootstrap.html))
 
-Combination of these three entities is **Template Set**.
+To specify desired template set just change value of appropriate property of `Documentor` instance:
 
-- **Template** is a HTML page (or part) with regular HTML markup, embedded CSS or/and JavaScript and special metatags, or just *Tags*.
+```csharp
+// Create Documentor instance
+Documentor documentor = new Documentor();
+// Change template set to Bootstrap-based
+documentor.TemplateSet = new BootstrapTemplateSet();
+```
 
-- **Tag** is a string wrapped with double curly braces:
-  
-  `{{tag}}` &mdash; this is a tag;<br>
-  `{{i-am-tag-too}}` &mdash; this is also a tag.
+Default template set is `SimpleTemplateSet`, so you do not need to to specify it explicitly in most cases.
 
-- **Replacement Rule** is a logical construction for replacement some *Tag* into valid HTML content according to optionally passed parameters.
+If you want to change existing template set or create your own, read [[Customizing]] topic.
