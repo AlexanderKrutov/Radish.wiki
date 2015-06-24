@@ -90,4 +90,4 @@ Hello world from Radish!
 Here was a tag
 ```
 
-Let's go deeper now and modify the rule handler in order to render something useful, for example, number of REST API methods defined with Radish [[attributes]]. For these purposes each handler has `DocumentorContext` instance passed as first argument of the function:
+Let's go deeper now and modify the rule handler in order to render something useful, for example, amount of REST API methods defined with Radish [[attributes]]. For these purposes each handler has `DocumentorContext` instance passed as first argument of the function:
