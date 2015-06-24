@@ -167,7 +167,7 @@ REST API methods can be grouped logically in the documentation into sections. Fo
 
 Also you can optionally specify an order of the REST API method in the documentation output. Methods will be ordered ascending, and methods with smaller order values will be placed first.  
 
-If both order and group are specified, ordering will be performed inside the group. About defining groups and theirs orders, [[read here|Grouping Methods]].
+If both order and group are specified, ordering will be performed inside the group. About defining groups and theirs orders, [[read here|Groups of Methods]].
 
 Put the method into the group with key `pets`:
 ```csharp
