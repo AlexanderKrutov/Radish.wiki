@@ -163,7 +163,7 @@ Use this attribute to describe HTTP status codes to be returned by the REST API 
 ### OrderAttribute
 This attribute can be used for two purposes: grouping methods together and sorting.
 
-REST API methods can be grouped logically in the documentation into the one section. For example, in [this demo](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Simple.html) there are 2 logical groups of REST methods: Persons and Pets.
+REST API methods can be grouped logically in the documentation into the one section. For example, in [this demo](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Simple.html) there are 2 logical groups of REST methods: *Persons* and *Pets*.
 
 Also you can optionally specify an order of the REST API method in the documentation output. Methods will be ordered ascending, and methods with smaller order values will be placed first.  
 
