@@ -2,7 +2,7 @@
 1. [[Basic usage]]
 1. [[Attributes]]
 1. [[Groups of Methods]]
-1. Templating
+1. [[Templating]]
   - [[AbstractTemplateSet]]
   - [[BasicTemplateSet]]
   - [[SimpleTemplateSet]]
