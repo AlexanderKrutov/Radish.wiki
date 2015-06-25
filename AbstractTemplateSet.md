@@ -107,7 +107,7 @@ public class CustomTemplateSet : AbstractTemplateSet
 }
 ```
 
-If we mark two REST handlers in our [API controllers](https://msdn.microsoft.com/library/system.web.http.apicontroller.aspx) with [`MethodAttribute`](../Attributes#methodattribute), we get following documentation content:
+If we mark two REST handlers in our [API controllers](https://msdn.microsoft.com/library/system.web.http.apicontroller.aspx) with [`MethodAttribute`](./Attributes#methodattribute), we get following documentation content:
 ```
 Hello world from Radish!
 REST API methods count: 2
