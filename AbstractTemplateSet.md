@@ -151,8 +151,7 @@ public class CustomTemplateSet : AbstractTemplateSet
     // NEW: template for rendering particular REST API method
     public string Method { get; set; }
 
-    public CustomTemplateSet()
-        : base()
+    public CustomTemplateSet() : base()
     {
         // set 'Page' template content
         Page =
@@ -172,22 +171,20 @@ public class CustomTemplateSet : AbstractTemplateSet
         this.AddRule(ts => ts.Method, "method-path", Method_MethodPath_Handler);
     }
 
-    // handler for "{{methods-list}}" tag in the 'Page' template
+    // handler for '{{methods-list}}' tag in the 'Page' template
     private string Page_MethodsList_Handler(DocumentorContext context, params object[] parameters)
     {
         // 'methods-list' tag content
         string content = "";
-
         // iterate thru all REST methods and render 'Method' template for each 'MethodInfo'
         foreach (MethodInfo mi in context.RestMethods)
         {
             content += context.RenderTemplate<CustomTemplateSet>(ts => ts.Method, mi);
         }
-
         return content;
     }
 
-    // handler for "{{method-type}}" tag in the 'Method' template
+    // handler for '{{method-type}}' tag in the 'Method' template
     private string Method_MethodType_Handler(DocumentorContext context, params object[] parameters)
     {
         MethodInfo mi = parameters[0] as MethodInfo;
@@ -195,7 +192,7 @@ public class CustomTemplateSet : AbstractTemplateSet
         return attr.MethodType;
     }
 
-    // handler for "{{method-path}}" tag in the 'Method' template
+    // handler for '{{method-path}}' tag in the 'Method' template
     private string Method_MethodPath_Handler(DocumentorContext context, params object[] parameters)
     {
         MethodInfo mi = parameters[0] as MethodInfo;
@@ -205,8 +202,7 @@ public class CustomTemplateSet : AbstractTemplateSet
 }
 ```
 
-We have defined 2 templates: first one, `Page`, is overriden from base class, and second one is our custom template `Method`. `Page` template is a top-level, `Method` template is nested. To initate rendering of nesting templates we call `RenderTemplate` function of `DocumentorContext` instance.
-
+We have defined 2 templates: first one, `Page`, is overriden from the base 'AbstractTemplateSet' class, and second one is our custom template `Method`. `Page` template is a top-level, `Method` template is nested. To initate rendering of nesting templates we call `RenderTemplate` function of `DocumentorContext` instance.
 Also we have defined 3 tags, 3 replacement rules and 3 rule handlers for each tag.
 
 `Page_MethodsList_Handler` iterates thru all REST methods from `DocumentorContext` and initiates rendering of `Method` template. Here we pass extra parameter to `RenderTemplate` function: instance of `MethodInfo`. It means that all rule handlers of `Method` template will accept `MethodInfo` instance as a parameter. In this way we inform handlers which REST API method is rendering at the moment.
