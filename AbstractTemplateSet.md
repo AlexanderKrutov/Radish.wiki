@@ -202,7 +202,7 @@ public class CustomTemplateSet : AbstractTemplateSet
 }
 ```
 
-We have defined 2 templates: first one, `Page`, is overriden from the base 'AbstractTemplateSet' class, and second one is our custom template `Method`. `Page` template is a top-level, `Method` template is nested. To initate rendering of nesting templates we call `RenderTemplate` function of `DocumentorContext` instance.
+We have defined 2 templates: first one &mdash; `Page` &mdash; is overriden from the base `AbstractTemplateSet` class, and second one is our custom template `Method`. `Page` template is a top-level, `Method` template is nested. To initate rendering of nesting templates we call `RenderTemplate` function of `DocumentorContext` instance.
 Also we have defined 3 tags, 3 replacement rules and 3 rule handlers for each tag.
 
 `Page_MethodsList_Handler` iterates thru all REST methods from `DocumentorContext` and initiates rendering of `Method` template. Here we pass extra parameter to `RenderTemplate` function: instance of `MethodInfo`. It means that all rule handlers of `Method` template will accept `MethodInfo` instance as a parameter. In this way we inform handlers about a REST API method that is being rendered at the moment.
