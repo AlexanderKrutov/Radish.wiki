@@ -4,19 +4,19 @@ If you would like to control whole process of creating documentation content, li
 
 Hierarchy of template sets classes in Radish library is:
 ```
-            ┌─────────────────────┐
-            │ AbstractTemplateSet │
-            └─────────────────────┘
-                       ↑
+            +---------------------+
+            | AbstractTemplateSet |
+            +---------------------+
+                       ^
                        │
-            ┌─────────────────────┐
-            │  BasicTemplateSet   │
-            └─────────────────────┘
-                    ↑      ↑
+            +---------------------+
+            |  BasicTemplateSet   |
+            +---------------------+
+                    ^      ^
                     │      │
-┌─────────────────────┐  ┌──────────────────────┐
-│  SimpleTemplateSet  │  │ BootstrapTemplateSet │
-└─────────────────────┘  └──────────────────────┘
+  +-------------------+  +----------------------+
+  | SimpleTemplateSet |  | BootstrapTemplateSet |
+  +-------------------+  +----------------------+
 ```
 
 `AbstractTemplateSet` has only one method required to be implemented in descendants:
@@ -35,9 +35,9 @@ The `Page` getter should return template for whole documentation page. Simpliest
 public class CustomTemplateSet : AbstractTemplateSet
 {
     // overriding 'Page' template
-    public override string Page { get set; }
+    public override string Page { get; set; }
     
-    public CustomSimpliestTemplateSet() : base() 
+    public CustomTemplateSet() : base() 
     {
        // set 'Page' template content
        Page = 
@@ -48,7 +48,8 @@ public class CustomTemplateSet : AbstractTemplateSet
 }
 ```
 
-This template set will produce static HTML page with a text:
+After applying this template set class to `Documentor` (see [[Templating]] article),
+we will get a static HTML page with a text:
 
 ```
 Hello world from Radish!
@@ -60,9 +61,9 @@ In the example above we do not use any tags and replacement rules. Let's modify 
 public class CustomTemplateSet : AbstractTemplateSet
 {
     // overriding 'Page' template
-    public override string Page { get set; }
+    public override string Page { get; set; }
 
-    public CustomSimpliestTemplateSet() : base() 
+    public CustomTemplateSet() : base() 
     {
        // set 'Page' template content with tag '{{tag}}'
        Page = 
@@ -91,3 +92,25 @@ Here was a tag
 ```
 
 Let's go deeper now and modify the rule handler in order to render something useful, for example, amount of REST API methods defined with Radish [[attributes]]. For these purposes each handler has `DocumentorContext` instance passed as first argument of the function:
+
+```csharp
+public class CustomTemplateSet : AbstractTemplateSet
+{
+    // ...
+
+    // use 'DocumentorContext' to access REST methods info
+    private string MyRuleHandler(DocumentorContext context, params object[] parameters)
+    {
+        int methodsCount = context.RestMethods.Count();
+        return String.Format("REST API methods count: {0}", methodsCount);
+    }
+}
+```
+
+If we mark two REST handlers in our [API controllers](https://msdn.microsoft.com/library/system.web.http.apicontroller.aspx) with [`MethodAttribute`](../Attributes#methodattribute), we get following documentation content:
+```
+Hello world from Radish!
+REST API methods count: 2
+```
+
+
