@@ -202,7 +202,15 @@ public class CustomTemplateSet : AbstractTemplateSet
 }
 ```
 
-We have defined 2 templates: first one &mdash; `Page` &mdash; is overriden from the base `AbstractTemplateSet` class, and second one is our custom template `Method`. `Page` template is a top-level, `Method` template is nested. To initate rendering of nesting templates we call `RenderTemplate` function of `DocumentorContext` instance.
+We have defined 2 templates: `Page` is overriden from the base `AbstractTemplateSet` class, and second one is our custom template `Method`. `Page` template is a top-level, `Method` template is nested. To initate rendering of nested templates we call `RenderTemplate` function of `DocumentorContext` instance.
 Also we have defined 3 tags, 3 replacement rules and 3 rule handlers for each tag.
 
-`Page_MethodsList_Handler` iterates thru all REST methods from `DocumentorContext` and initiates rendering of `Method` template. Here we pass extra parameter to `RenderTemplate` function: instance of `MethodInfo`. It means that all rule handlers of `Method` template will accept `MethodInfo` instance as a parameter. In this way we inform handlers about a REST API method that is being rendered at the moment.
+`Page_MethodsList_Handler` iterates thru all REST methods from `DocumentorContext` and initiates rendering of `Method` template. Here we pass extra parameter to `RenderTemplate(...)` function: instance of `MethodInfo`. It means that all rule handlers of `Method` template will accept `MethodInfo` instance as a parameter. In this way we inform handlers about a REST API method that is being rendered at the moment.
+
+In other words, calling `RenderTemplate(...)` function works like a chain link between two levels of templates, and initiates rendering of lower level of nesting.
+In the same way, you can implement multiple nesting levels of templates if you need.
+
+For more examples see implementation of [`BasicTemplateSet`](/AlexanderKrutov/Radish/blob/master/Radish/Templates/BasicTemplateSet.cs) class.
+
+---
+***Note***: *in the examples above we have often used string concatenation while building documentation content. This is done only for simplifying the code. In real projects it's strongly reccommended to use* `StringBuilder` *for these purposes because string concatenation increases memory consumption.*
