@@ -178,7 +178,7 @@ public class CustomTemplateSet : AbstractTemplateSet
         // 'methods-list' tag content
         string content = "";
 
-        // iterate thru all REST methods and render 'Method' template for each one
+        // iterate thru all REST methods and render 'Method' template for each 'MethodInfo'
         foreach (MethodInfo mi in context.RestMethods)
         {
             content += context.RenderTemplate<CustomTemplateSet>(ts => ts.Method, mi);
@@ -204,3 +204,10 @@ public class CustomTemplateSet : AbstractTemplateSet
     }
 }
 ```
+
+We have defined 2 templates: first one, `Page`, is overriden from base class, and second one is our custom template `Method`. `Page` template is a top-level, `Method` template is nested. To initate rendering of nesting templates we call `RenderTemplate` function of `DocumentorContext` instance.
+
+Also we have defined 3 tags, 3 replacement rules and 3 rule handlers for each tag.
+
+`Page_MethodsList_Handler` iterates thru all REST methods from `DocumentorContext` and initiates rendering of `Method` template. Here we pass extra parameter to `RenderTemplate` function: instance of `MethodInfo`. It means that all rule handlers of `Method` template will accept `MethodInfo` instance as a parameter. In this way we inform handlers which REST API method is rendering at the moment.
+
