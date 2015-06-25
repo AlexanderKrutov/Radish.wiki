@@ -1,1 +1,1 @@
-[Back to main page](https://github.com/AlexanderKrutov/radish/wiki) of documentation.
+[Back to main page](./) of the documentation.
