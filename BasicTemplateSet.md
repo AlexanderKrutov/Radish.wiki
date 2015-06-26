@@ -20,13 +20,13 @@ Template for displaying information about group of methods. There are two tags d
 #### Method
 Template for displaying information about particular REST API method. Tags:
 
-- `{{method}}` &mdash; displays REST API method type ([`MethodAttribute.MethodType`] (./Attributes#methodattribute))
-- `{{id}}` &mdash; 
-- `{{title}}` &mdash; 
-- `{{description}}` &mdash; 
-- `{{request-parameters-list}}` &mdash; 
-- `{{request-body}}` &mdash; 
-- `{{request-body-example}}` &mdash; 
+- `{{method}}` &mdash; displays REST API method type defined by `MethodAttribute.MethodType` , like *GET*, *POST*, *PUT* and etc.;
+- `{{id}}` &mdash; displays unique id of a method defined by `MethodAttribute.Id`;
+- `{{title}}` &mdash; displays method title defined by `MethodAttribute.Title`;
+- `{{description}}` &mdash; displays a method description defined by `MethodAttribute.Description`;
+- `{{request-parameters-list}}` &mdash; will be replaced by table of request parameters, defined with [`RequestParameterAttribute`] (./Attributes#requestparameterattribute);
+- `{{request-body}}` &mdash; will be replaced by request body info, defined with [`RequestBodyAttribute`] (./Attributes#requestbodyattribute);
+- `{{request-body-example}}` &mdash; will be replaced by request body example, defined with [`RequestBodyExampleAttribute`] (./Attributes#requestbodyexampleattribute);
 - `{{response-body}}` &mdash; 
 - `{{response-body-example}}` &mdash; 
 - `{{response-codes-list}}` &mdash; 
