@@ -23,18 +23,23 @@ Template for displaying information about group of methods. There are two tags d
 - `{{description}}` &mdash; for displaying group's description
 
 #### Method
-Template for displaying information about particular REST API method. Tags:
+Template for displaying information about particular REST API method.
+
+Replacements of following four tags are taken from the values of appropriate properties of [`MethodAttribute`](./Attributes#methodattribute):
 
 - `{{method}}` &mdash; prints REST API method type defined by `MethodAttribute.MethodType`, like *GET*, *POST*, *PUT* and etc.
 - `{{id}}` &mdash; prints unique id of a method defined by `MethodAttribute.Id`
 - `{{title}}` &mdash; prints method title defined by `MethodAttribute.Title`
 - `{{description}}` &mdash; prints a method description defined by `MethodAttribute.Description`
-- `{{request-parameters-list}}` &mdash; will be replaced by [table of request parameters](#requestparameterslist) template output
-- `{{request-body}}` &mdash; will be replaced by [request body description](#requestbodydescription) template output
-- `{{request-body-example}}` &mdash; will be replaced by [request body example](#requestbodyexample) template output
-- `{{response-body}}` &mdash; will be replaced by [response body description](#responsebodydescription) template output
-- `{{response-body-example}}` &mdash; will be replaced by [responsebody example](#responsebodyexample) template output
-- `{{response-codes-list}}` &mdash; will be replaced by [table of response codes](#responsecodeslist) template output
+
+Other tags will be replaced by otputs of nested templates:
+
+- `{{request-parameters-list}}` &mdash; will be replaced by [RequestParametersList](#requestparameterslist) template output
+- `{{request-body}}` &mdash; will be replaced by [RequestBodyDescription](#requestbodydescription) template output
+- `{{request-body-example}}` &mdash; will be replaced by [RequestBodyExample](#requestbodyexample) template output
+- `{{response-body}}` &mdash; will be replaced by [ResponseBodyDescription](#responsebodydescription) template output
+- `{{response-body-example}}` &mdash; will be replaced by [ResponseBodyExample](#responsebodyexample) template output
+- `{{response-codes-list}}` &mdash; will be replaced by [ResponseCodesList](#responsecodeslist) template output
 
 #### RequestParametersList
 Template for rendering header and a table of request parameters of the method. Header of the table is a text: *Request Parameters*;. Only one tag is defined:
@@ -81,3 +86,41 @@ Displays particular item from the list of response codes. Information for each i
 
 - `{{code}}` &mdash; prints the HTTP status code as defined by `ResponseCodeAttribute.Code` value
 - `{{description}}` &mdash; &mdash; prints the explanation of HTTP status code as defined by `ResponseCodeAttribute.Description` value
+
+To summarize this, here is a tree of nesting levels of the templates and related tags that were described above. 
+Repeatable sections are marked with `*` symbol:
+
+```
+Page
+├─ Title
+├─ MethodsGroup
+│  ├─ {{title}}
+│  └─ {{description}}
+└─ Method*
+   ├─ {{method}}
+   ├─ {{id}}
+   ├─ {{title}}
+   ├─ {{description}}
+   ├─ RequestParametersList 
+   │  └─ RequestParameter*
+   │     ├─ {{name}} 
+   │     ├─ {{type}}
+   │     ├─ {{required}}
+   │     └─ {{description}}                      
+   ├─ RequestBodyDescription
+   │  └─ {{description}}
+   ├─ RequestBodyExample
+   │  ├─ {{data}}
+   │  ├─ {{data-format}}
+   │  └─ {{id}}
+   ├─ ResponseBodyDescription
+   │  └─ {{description}}
+   ├─ ResponseBodyExample
+   │  ├─ {{data}}
+   │  ├─ {{data-format}}
+   │  └─ {{id}}
+   └─ ResponseCodesList
+	  └─ ResponseCode*
+		 ├─ {{code}}
+		 └─ {{description}}
+```
