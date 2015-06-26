@@ -27,7 +27,7 @@ Template for displaying information about particular REST API method. Tags:
 - `{{request-parameters-list}}` &mdash; will be replaced by table of request parameters, defined with [`RequestParameterAttribute`] (./Attributes#requestparameterattribute);
 - `{{request-body}}` &mdash; will be replaced by request body info, defined with [`RequestBodyAttribute`] (./Attributes#requestbodyattribute);
 - `{{request-body-example}}` &mdash; will be replaced by request body example, defined with [`RequestBodyExampleAttribute`] (./Attributes#requestbodyexampleattribute);
-- `{{response-body}}` &mdash; 
-- `{{response-body-example}}` &mdash; 
-- `{{response-codes-list}}` &mdash; 
+- `{{response-body}}` &mdash; will be replaced by response body info, defined with [`ResponseBodyAttribute`] (./Attributes#responsebodyattribute);
+- `{{response-body-example}}` &mdash; will be replaced by response body example, defined with [`ResponseBodyExampleAttribute`] (./Attributes#responsebodyexampleattribute);
+- `{{response-codes-list}}` &mdash; will be replaced by table of response codes, defined with [`ResponseCodeAttribute`] (./Attributes#responsecodeattribute);
            
