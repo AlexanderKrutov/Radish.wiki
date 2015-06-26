@@ -25,9 +25,9 @@ Template for displaying information about particular REST API method. Tags:
 - `{{title}}` &mdash; displays method title defined by `MethodAttribute.Title`;
 - `{{description}}` &mdash; displays a method description defined by `MethodAttribute.Description`;
 - `{{request-parameters-list}}` &mdash; will be replaced by [table of request parameters](#requestparameterslist) template output;
-- `{{request-body}}` &mdash; will be replaced by [request body description](#requestbody) template output;
+- `{{request-body}}` &mdash; will be replaced by [request body description](#requestbodydescription) template output;
 - `{{request-body-example}}` &mdash; will be replaced by [request body example](#requestbodyexample) template output;
-- `{{response-body}}` &mdash; will be replaced by [responsebody description](#responsebody) template output;
+- `{{response-body}}` &mdash; will be replaced by [response body description](#responsebodydescription) template output;
 - `{{response-body-example}}` &mdash; will be replaced by [responsebody example](#responsebodyexample) template output;
 - `{{response-codes-list}}` &mdash; will be replaced by [table of response codes](#responsecodeslist) template output;
 
@@ -36,4 +36,16 @@ Template for rendering table of request parameters of the method. Only one tag i
 
 - `{{request-parameters-list}}` &mdash; displays each row of the table. Information for each row are taken from [`RequestParameterAttribute`] (./Attributes#requestparameterattribute);
 
-#### RequestBody
+#### RequestParameter
+
+#### RequestBodyDescription
+
+#### RequestBodyExample
+
+#### ResponseBodyDescription
+
+#### ResponseBodyExample
+
+#### ResponseCodesList
+
+#### ResponseCode
