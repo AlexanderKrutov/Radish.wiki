@@ -1,4 +1,4 @@
-***Note:*** *It's recommended to familiarize with [[key concepts]] before reading this article*
+***Note:*** *It's recommended to familiarize with [[key concepts]] before reading this article*.
 
 ### Designation
 
@@ -42,12 +42,12 @@ Template for rendering header and a table of request parameters of the method. H
 - `{{request-parameters-list}}` &mdash; prints the table itself
 
 #### RequestParameter
-Displays particular row from the table of parameters. Information for each row is taken from [`RequestParameterAttribute`] (./Attributes#requestparameterattribute)
+Displays particular row from the table of parameters. Information for each row is taken from [`RequestParameterAttribute`](./Attributes#requestparameterattribute). Tags are:
 
-- `{{name}}` &mdash; prints name of the request parameter as defined by `RequestParameterAttribute.Name`
-- `{{type}}` &mdash; prints type of the parameter as defined by `RequestParameterAttribute.Type`
+- `{{name}}` &mdash; prints name of the request parameter as defined by `RequestParameterAttribute.Name` value
+- `{{type}}` &mdash; prints type of the parameter as defined by `RequestParameterAttribute.Type` value
 - `{{required}}` &mdash; prints *True* or *False* word depend on value of `RequestParameterAttribute.Required`
-- `{{description}}` &mdash; prints description of the parameter as defined by `RequestParameterAttribute.Description`
+- `{{description}}` &mdash; prints description of the parameter as defined by `RequestParameterAttribute.Description` value
 
 #### RequestBodyDescription
 Used for displaying documentation section that contains description of the request body. Section has header text: *Request*. Only one tag is defined:
@@ -56,12 +56,28 @@ Used for displaying documentation section that contains description of the reque
 #### RequestBodyExample
 Template for documentation section with an example of REST API method request body. Has title *Request example* at the top. Uses tags:
 
-
+- `{{data}}` &mdash; prints request body data itself, in JSON, XML or raw text form, as defined by `RequestBodyExampleAttribute.Data` value
+- `{{data-format}}` &mdash; prints request body data format type (*Json*, *Xml* or *Raw*) string depend on `RequestBodyExampleAttribute.Format` value
+- `{{id}}` &mdash; prints REST API method unique key
 
 #### ResponseBodyDescription
+Used for displaying documentation section that contains description of the response body. Section has header text: *Response*. Only one tag is defined:
+- `{{description}}` &mdash; prints the description of the response body
 
 #### ResponseBodyExample
+Template for documentation section with an example of REST API method response body. Has title *Response example* at the top. Uses tags:
+
+- `{{data}}` &mdash; prints response body data itself, in JSON, XML or raw text form, as defined by `ResponseBodyExampleAttribute.Data` value
+- `{{data-format}}` &mdash; prints response body data format type (*Json*, *Xml* or *Raw*) string depend on `ResponseBodyExampleAttribute.Format` value
+- `{{id}}` &mdash; prints REST API method unique key
 
 #### ResponseCodesList
+Template for rendering header and a list of HTTP status codes of the method. Header of the table is a text: *Response Codes*;. Only one tag is defined:
+
+- `{{response-codes-list}}` &mdash; prints the list itself
 
 #### ResponseCode
+Displays particular item from the list of response codes. Information for each item is taken from [`ResponseCodeAttribute`](./Attributes#responsecodeattribute). Tags are:
+
+- `{{code}}` &mdash; prints the HTTP status code as defined by `ResponseCodeAttribute.Code` value
+- `{{description}}` &mdash; &mdash; prints the explanation of HTTP status code as defined by `ResponseCodeAttribute.Description` value
