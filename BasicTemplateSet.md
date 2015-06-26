@@ -24,7 +24,7 @@ Template for displaying information about particular REST API method. Tags:
 - `{{id}}` &mdash; displays unique id of a method defined by `MethodAttribute.Id`;
 - `{{title}}` &mdash; displays method title defined by `MethodAttribute.Title`;
 - `{{description}}` &mdash; displays a method description defined by `MethodAttribute.Description`;
-- `{{request-parameters-list}}` &mdash; will be replaced by [table of request parameters](#RequestParametersList);
+- `{{request-parameters-list}}` &mdash; will be replaced by [table of request parameters](#requestparameterslist);
 - `{{request-body}}` &mdash; will be replaced by request body info, defined with [`RequestBodyAttribute`] (./Attributes#requestbodyattribute);
 - `{{request-body-example}}` &mdash; will be replaced by request body example, defined with [`RequestBodyExampleAttribute`] (./Attributes#requestbodyexampleattribute);
 - `{{response-body}}` &mdash; will be replaced by response body info, defined with [`ResponseBodyAttribute`] (./Attributes#responsebodyattribute);
