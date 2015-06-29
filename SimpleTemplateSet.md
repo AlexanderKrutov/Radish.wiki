@@ -4,4 +4,4 @@ Example of output documentation can be found [here](https://cdn.rawgit.com/Alexa
 
 There are no external JavaScript or CSS dependencies in this template set.
 
-If you need more sophisticated template set, take a look on [`BoostrapTemplateSet`](./BoostrapTemplateSet). 
+If you need more sophisticated template set, take a look on [`BootstrapTemplateSet`](./BootstrapTemplateSet). 
