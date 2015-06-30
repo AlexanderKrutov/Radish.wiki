@@ -22,7 +22,7 @@ All Radish attributes are derived from abstract `RadishAttribute`. If you want t
 ### MethodAttribute
 This is a single mandatory attribute required by Radish. If this attribute is specified, method will be included in the documentation. 
 
-Defines REST API method type (GET, POST, PUT and etc.) and method route (URL path).
+Defines REST API method type (*GET*, *POST*, *PUT* and etc.) and method route (URL path).
 
 Also you can specify optional identifier of the method within the documentation. This identifier can be used for many purposes, in particular, as html anchor tag. If no identifier is specified, Radish will generate new id from random GUID.
 
