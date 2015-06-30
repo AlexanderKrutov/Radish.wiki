@@ -17,7 +17,7 @@ Only one attibute (`MethodAttribute`) is mandatory and others are optional.
 - [OrderAttribute](#orderattribute)
 
 ### RadishAttribute
-All Radish attributes are derived from abstract `RadishAttribute`. If you want to [add new attribute](Custom Attribites) that should be recognized by documentor, inherit it from `RadishAttribute`.
+All Radish attributes are derived from abstract `RadishAttribute`. If you want to [add new attribute](Custom Attributes) that should be recognized by documentor, inherit it from `RadishAttribute`.
 
 ### MethodAttribute
 This is a single mandatory attribute required by Radish. If this attribute is specified, method will be included in the documentation. 
