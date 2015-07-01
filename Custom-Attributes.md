@@ -52,7 +52,7 @@ public class CustomTemplateSet : SimpleTemplateSet
     }
 }
 ```
-Note that we are overriding the `Method` [template content](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish/Templates/Simple/Method.html) by embedding a `{{deprecated}}` tag into it. This tag will be replaced by `DeprecatedMethod` template content if the REST API method was marked with `DeprecatedMethod` attribute, or will be replaced by empty text otherwise.
+Note that we are overriding the `Method` [template content](../blob/master/Radish/Templates/Simple/Method.html) by embedding a `{{deprecated}}` tag into it. This tag will be replaced by `DeprecatedMethod` template content if the REST API method was marked with `DeprecatedMethod` attribute, or will be replaced by empty text otherwise.
 
 ### Defining replacement rule
 Later it's needed to define a replacement rule
