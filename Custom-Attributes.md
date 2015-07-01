@@ -44,15 +44,25 @@ public class CustomTemplateSet : SimpleTemplateSet
     // template set constructor:
     public CustomTemplateSet() : base()
     {
-        // set the template content and define a tag for 'SinceVersion' value:
-        DeprecatedMethod = "This method was deprecated since {{version}}.";
-
-        // override the 'Method' template content with embedding a {{deprecated}} tag:
-        Method = ""; 
+        // define content for 'DeprecatedMethod' template:
+        DeprecatedMethod = "<p>This method was deprecated since version {{version}}.</p>";
+        
+        // override the 'Method' template content by inserting a tag before '{{request-parameters-list}}':
+        Method = base.Method.Replace("{{request-parameters-list}}", "{{deprecated}}{{request-parameters-list}}");
     }
 }
 ```
-Note that we are overriding the `Method` [template content](../blob/master/Radish/Templates/Simple/Method.html) by embedding a `{{deprecated}}` tag into it. This tag will be replaced by `DeprecatedMethod` template content if the REST API method was marked with `DeprecatedMethod` attribute, or will be replaced by empty text otherwise.
+Note that we are overriding the `Method` [template content](../blob/master/Radish/Templates/Simple/Method.html) by embedding a new `{{deprecated}}` tag before another tag `{{request-parameters-list}}`. New tag will be replaced by `DeprecatedMethod` template content if the REST API method was marked with `DeprecatedMethod` attribute, or will be replaced by empty text otherwise. This logic should be implemented in replacement rule,
 
 ### Defining replacement rule
-Later it's needed to define a replacement rule
+Add replacement rule in the template set constructor:
+
+```csharp
+...
+public CustomTemplateSet() : base()
+{
+   ...
+   ...
+}
+...
+```
