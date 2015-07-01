@@ -4,7 +4,7 @@
 
 If you want to extend Radish functionality, for example, display some extra data in the generated documentation, Radish provides a way to do it with custom attributes. 
 
-Let's say we need to display in the generated documentation that some REST API methods were deprecated in the form:
+Let's say we want to display that some REST API methods were deprecated. In the generated documentation we would like to see it in the form:
 
 > This method was deprecated since version 1.2.
 
@@ -18,7 +18,7 @@ To do this, we need:
 1. Mark required methods with the attribute.
 
 ### Defining custom attribute
-Each custom attribute should be inherited from a base class `RadishAttribute`. Let's our custom attribute will have single property to store API version number when the REST API method was deprecated: `SinceVersion`:
+Each custom attribute should be inherited from a base class `RadishAttribute`. Our custom attribute will have single property to store API version number indicating when the REST API method was deprecated &mdash; `SinceVersion`:
 
 ```csharp
 [AttributeUsage(AttributeTargets.Method, AllowMultiple = false)]
@@ -33,7 +33,7 @@ public class DeprecatedMethodAttribute : RadishAttribute
 ```
 
 ### Defining template
-Let's say that we use `SimpleTemplateSet` as a base template set for this example. Thus, we extend `SimpleTemplateSet` in such way:
+Let's choose the `SimpleTemplateSet` as a base class for the template set. Thus, we should extend `SimpleTemplateSet` like:
 
 ```csharp
 public class CustomTemplateSet : SimpleTemplateSet
@@ -44,7 +44,7 @@ public class CustomTemplateSet : SimpleTemplateSet
     // template set constructor:
     public CustomTemplateSet() : base()
     {
-        // set the template content and define a tag:
+        // set the template content and define a tag for 'SinceVersion' value:
         DeprecatedMethod = "This method was deprecated since {{version}}.";
 
         // override the 'Method' template content with embedding a {{deprecated}} tag:
@@ -56,4 +56,3 @@ Note that we are overriding the `Method` [template content](../blob/master/Radis
 
 ### Defining replacement rule
 Later it's needed to define a replacement rule
-
