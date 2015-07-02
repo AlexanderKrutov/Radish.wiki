@@ -33,7 +33,9 @@ public class DeprecatedMethodAttribute : RadishAttribute
 ```
 
 ### Defining template
-Let's choose the `SimpleTemplateSet` as a base class for the template set. Thus, we should extend `SimpleTemplateSet` like:
+Let's choose the `SimpleTemplateSet` as a base class for the template set. You can use use any other existing template set as a base of course.
+
+Thus, we should extend `SimpleTemplateSet` like:
 
 ```csharp
 public class CustomTemplateSet : SimpleTemplateSet
@@ -54,8 +56,8 @@ public class CustomTemplateSet : SimpleTemplateSet
 ```
 Note that we are overriding the base `Method` [template content](../blob/master/Radish/Templates/Simple/Method.html) by embedding a new `{{deprecated}}` tag before another tag `{{request-parameters-list}}`. New tag will be replaced by `DeprecatedMethod` template content if the REST API method was marked with `DeprecatedMethod` attribute, or will be replaced by empty text otherwise. This logic should be implemented in replacement rules.
 
-### Defining replacement rule
-We need 2 replacement rules to achieve the required functionality. First one is for `{{deprecated}}` tag in the `Method` template (will be replaced to `DeprecatedMethod` template content), and second one for the `{{version}}` tag in the nested `DeprecatedMethod` template.
+### Defining replacement rules
+We need 2 replacement rules to achieve the required functionality. First one is for `{{deprecated}}` tag in the `Method` template (will be replaced to `DeprecatedMethod` template content), and second one is for the `{{version}}` tag in the nested `DeprecatedMethod` template.
 
 Than in the template set constructor we write:
 
@@ -96,4 +98,11 @@ private string DeprecatedMethod_Version_Handler(DocumentorContext context, param
     // return SinceVersion value
     return attr.SinceVersion;
 }
+```
+
+Finally, we need to mark required REST API methods handlers with `DeprecatedMethodAttribute` like:
+
+```csharp
+// GET: "/api/pets/{id}"
+[DeprecatedMethod("1.2")]
 ```
