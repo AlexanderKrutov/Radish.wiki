@@ -44,3 +44,5 @@ string helpContent = documentor.Content;
 ```
 
 That's it!
+
+To learn more about attributes used for generating documentation, read article [[Attributes]].
