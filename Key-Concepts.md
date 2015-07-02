@@ -48,7 +48,7 @@ Here we have just defined a rule for tag `{{tag}}` of template `CustomTemplate`.
 Signature of tag handler is:
 
 ```csharp
-private string Rule_Handler(DocumentorContext context, params object[] parameters) { ... }
+string Rule_Handler(DocumentorContext context, params object[] parameters) { ... }
 ```
 
-First argument is a `DocumentorContext` instance (needed for access to REST API methods list and its attributes) and other parameters are optional and can be passed in the handler from an outer rule handler.
+First argument is a `DocumentorContext` instance (needed for access to REST API methods list and its attributes) and other parameters are optional and can be passed in the handler from an outer rule handler. The *Rule Handler* function contains some logic of replacement and returns a string that will be placed instead of the tag.
