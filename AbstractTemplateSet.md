@@ -1,3 +1,5 @@
+***Note:*** *It's recommended to familiarize with [[key concepts]] before reading this article*.
+
 This is is a base abstract class for all template sets used by Radish.
 
 If you would like to control whole process of creating documentation content, like using custom templates with own replacement rules and tags, you should inherit from `AbstractTemplateSet`, but in most cases customization of the documentation output (like changing CSS styles and markup, or adding custom tags to existing templates) can be done with overriding `BasicTemplateSet` methods or even with inheritance from one of `SimpleTemplateSet` or `BootstrapTemplateSet` classes.
