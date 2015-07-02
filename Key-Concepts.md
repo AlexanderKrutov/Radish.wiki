@@ -45,10 +45,10 @@ this.AddRule<CustomTemplateSet>(ts => ts.CustomTemplate, "tag", Rule_Handler);
 
 Here we have just defined a rule for tag `{{tag}}` of template `CustomTemplate`. `Rule_Handler` is a *Rule Handler* function that will be called by Radish when it meets `{{tag}}` inside the template `CustomTemplate`.
 
-Signature of tag handler is:
+Signature of a rule handler is:
 
 ```csharp
 string Rule_Handler(DocumentorContext context, params object[] parameters) { ... }
 ```
 
-First argument is a `DocumentorContext` instance (needed for access to REST API methods list and its attributes) and other parameters are optional and can be passed in the handler from an outer rule handler. The *Rule Handler* function contains some logic of replacement and returns a string that will be placed instead of the tag.
+First argument is a `DocumentorContext` instance (needed for access to REST API methods list and its attributes) and other parameters are optional and can be passed in the handler from an outer rule handler. The rule handler function contains some logic of replacement and returns a string that will be placed instead of the tag.
