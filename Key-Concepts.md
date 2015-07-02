@@ -40,15 +40,15 @@ Tag is a part of a template content.
 **Replacement Rule** is a logical construction for replacement some *Tag* into valid HTML content according to optionally passed parameters. Replacement rules are defined in template set class (usually in constructor) like:
 
 ```csharp
-this.AddRule<CustomTemplateSet>(ts => ts.CustomTemplate, "tag", Tag_Handler);
+this.AddRule<CustomTemplateSet>(ts => ts.CustomTemplate, "tag", Rule_Handler);
 ```
 
-Here we have just defined a rule for tag `{{tag}}` of template `CustomTemplate`. `Tag_Handler` is a *Tag Handler* function that will be called by Radish when it meets `{{tag}}` inside the template `CustomTemplate`.
+Here we have just defined a rule for tag `{{tag}}` of template `CustomTemplate`. `Rule_Handler` is a *Rule Handler* function that will be called by Radish when it meets `{{tag}}` inside the template `CustomTemplate`.
 
 Signature of tag handler is:
 
 ```csharp
-private string Tag_Handler(DocumentorContext context, params object[] parameters) { ... }
+private string Rule_Handler(DocumentorContext context, params object[] parameters) { ... }
 ```
 
 First argument is a `DocumentorContext` instance (needed for access to REST API methods list and its attributes) and other parameters are optional and can be passed in the handler from an outer rule handler.
