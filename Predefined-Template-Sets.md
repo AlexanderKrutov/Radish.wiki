@@ -14,4 +14,4 @@ documentor.TemplateSet = new BootstrapTemplateSet();
 
 Default template set is `SimpleTemplateSet`, so you do not need to to specify it explicitly in most cases.
 
-If you want to change existing template set or create your own, read [[Customizing]] topic.
+If you want to change existing template set or create your own, read [[Custom Template Sets]] topic.
