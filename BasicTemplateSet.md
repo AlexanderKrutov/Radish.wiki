@@ -7,6 +7,8 @@ This is a base class for two predefined template sets used by Radish: `SimpleTem
 The `BasicTemplateSet` class is needed as a layer because two template sets use the same templating logic, including common tags, replacement rules and template names. 
 The difference between template sets is only in appearance of output content.
 
+If you want to create your own template set to display documentation with custom styles and formatting, without changing logic of templates, you should inherit from `BasicTemplateSet`.
+
 ### Templates and Tags
 Below is a comprehensive information about templates and their tags defined in `BasicTemplateSet` (and therefore in two descendant template sets).
 
