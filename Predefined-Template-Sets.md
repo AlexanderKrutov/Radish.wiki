@@ -1,4 +1,4 @@
-Radish contains 2 predefined template sets for generating documentation pages:
+Radish contains 2 predefined template sets for generating documentation pages, both of them are inhertited from `BasicTemplateSet` class:
 
 - [[SimpleTemplateSet]] ([output example](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Simple.html))
 - [[BootstrapTemplateSet]] ([output example](https://cdn.rawgit.com/AlexanderKrutov/Radish/master/Radish.Demo.Output/Bootstrap.html))
@@ -14,4 +14,5 @@ documentor.TemplateSet = new BootstrapTemplateSet();
 
 Default template set is `SimpleTemplateSet`, so you do not need to to specify it explicitly in most cases.
 
-If you want to change existing template set or create your own, read [[Custom Template Sets]] topic.
+If you want to learn more about internal architecture of the `BasicTemplateSet` class, [read here](./BasicTemplateSet).
+If you want to change existing template set or create your own, read [[Customization]] topic.
