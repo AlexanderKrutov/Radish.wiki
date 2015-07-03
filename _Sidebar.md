@@ -5,7 +5,7 @@
 1. [[Predefined Template Sets]]
   - [[SimpleTemplateSet]]
   - [[BootstrapTemplateSet]]
-1. [[Custom Template Sets]]
+1. [[Customization]]
   - [[Key Concepts]]
   - [[AbstractTemplateSet]]
   - [[BasicTemplateSet]]
